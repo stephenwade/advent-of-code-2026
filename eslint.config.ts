@@ -30,6 +30,7 @@ export default defineConfig({
     "unused-imports/no-unused-imports": "warn",
     "unused-imports/no-unused-vars": "warn",
 
+    "@typescript-eslint/no-non-null-assertion": "off",
     "@typescript-eslint/no-unnecessary-condition": [
       "error",
       {
