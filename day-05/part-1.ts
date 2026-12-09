@@ -1,4 +1,4 @@
-import { assert } from "node:console";
+import assert from "node:assert";
 
 import { readInput } from "../util.ts";
 
@@ -35,9 +35,7 @@ const keys: Key[] = inputText
       const operands = inputKey.split("->");
       assert(operands.length === 2);
       return (input) =>
-        Number.parseInt(
-          input.toString().replaceAll(operands[0]!, operands[1]!),
-        );
+        Number.parseInt(input.toString().replaceAll(operands[0], operands[1]));
     }
     return (input) => Number.parseInt(input.toString() + inputKey);
   });

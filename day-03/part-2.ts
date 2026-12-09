@@ -1,4 +1,4 @@
-import { assert } from "node:console";
+import assert from "node:assert";
 
 import { readInput } from "../util.ts";
 
@@ -9,7 +9,7 @@ const map = inputText
   .split("\n")
   .map((line) => line.split(""));
 
-const mapSize = [map.length, map[0]!.length] as const;
+const mapSize = [map.length, map[0].length] as const;
 
 assert(map.every((line) => line.length === mapSize[1]));
 
@@ -19,10 +19,10 @@ function* squares(): Generator<string[], void> {
       for (let pos2 = 0; pos2 <= mapSize[1] - size; pos2 += 1) {
         for (let rotation = 0; rotation <= size - 2; rotation += 1) {
           yield [
-            map[pos1]![pos2 + rotation]!,
-            map[pos1 + size - 1 - rotation]![pos2]!,
-            map[pos1 + size - 1]![pos2 + size - 1 - rotation]!,
-            map[pos1 + rotation]![pos2 + size - 1]!,
+            map[pos1][pos2 + rotation],
+            map[pos1 + size - 1 - rotation][pos2],
+            map[pos1 + size - 1][pos2 + size - 1 - rotation],
+            map[pos1 + rotation][pos2 + size - 1],
           ];
         }
       }

@@ -1,4 +1,4 @@
-import { assert } from "node:console";
+import assert from "node:assert";
 
 import { readInput } from "../util.ts";
 
@@ -85,7 +85,7 @@ function checkPossibleBarcode(
 ): boolean {
   const attempt = print(input.length, instructions);
   for (let i = 0; i < input.length; i += 1) {
-    if (input[i] !== undefined && input[i] !== attempt[i]!) {
+    if (input[i] !== undefined && input[i] !== attempt[i]) {
       return false;
     }
   }
