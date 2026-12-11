@@ -37,5 +37,11 @@ export default defineConfig({
         allowConstantLoopConditions: "only-allowed-literals",
       },
     ],
+    "@typescript-eslint/restrict-template-expressions": [
+      "error",
+      {
+        allowNumber: true,
+      },
+    ],
   },
 });
