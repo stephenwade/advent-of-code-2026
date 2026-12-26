@@ -27,7 +27,7 @@ function parseLine(line: string): [string, Location] {
   let match = exactRegex.exec(line);
   if (match) {
     return [
-      match.groups!["code"],
+      match.groups!["code"]!,
       {
         x: Number(match.groups!["x"]),
         y: Number(match.groups!["y"]),
@@ -38,11 +38,11 @@ function parseLine(line: string): [string, Location] {
   match = relativeRegex.exec(line);
   if (match) {
     return [
-      match.groups!["code"],
+      match.groups!["code"]!,
       {
         dx: Number(match.groups!["dx"]),
         dy: Number(match.groups!["dy"]),
-        from: match.groups!["from"],
+        from: match.groups!["from"]!,
       },
     ];
   }
@@ -50,10 +50,10 @@ function parseLine(line: string): [string, Location] {
   match = betweenRegex.exec(line);
   if (match) {
     return [
-      match.groups!["code"],
+      match.groups!["code"]!,
       {
-        a: match.groups!["a"],
-        b: match.groups!["b"],
+        a: match.groups!["a"]!,
+        b: match.groups!["b"]!,
       },
     ];
   }

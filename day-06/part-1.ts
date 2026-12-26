@@ -14,37 +14,37 @@ const input = inputText
     return { id, connectedIds: connectedIdsString.split(",") };
   });
 
-class Graph<T> {
-  nodes = new Map<T, Set<T>>();
+class Graph {
+  nodes = new Map<string, Set<string>>();
 
-  addNode(node: T) {
+  addNode(node: string) {
     if (!this.nodes.has(node)) {
       this.nodes.set(node, new Set());
     }
   }
 
-  addEdge(a: T, b: T) {
+  addEdge(a: string, b: string) {
     this.addNode(a);
     this.addNode(b);
     this.nodes.get(a)!.add(b);
     this.nodes.get(b)!.add(a);
   }
 
-  removeNode(node: T) {
+  removeNode(node: string) {
     for (const cns of this.nodes.values()) {
       cns.delete(node);
     }
     this.nodes.delete(node);
   }
 
-  removeNodes(nodes: Iterable<T>) {
+  removeNodes(nodes: Iterable<string>) {
     for (const node of nodes) {
       this.removeNode(node);
     }
   }
 }
 
-const graph = new Graph<string>();
+const graph = new Graph();
 for (const { id, connectedIds } of input) {
   for (const cid of connectedIds) {
     graph.addEdge(id, cid);
@@ -59,5 +59,5 @@ while (graph.nodes.size > 1) {
   ]);
 }
 
-const result = [...graph.nodes][0][0];
+const result = [...graph.nodes][0]![0];
 console.log(result);

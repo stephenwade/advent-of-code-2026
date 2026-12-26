@@ -14,52 +14,54 @@ const input = inputText
     return { id, connectedIds: connectedIdsString.split(",") };
   });
 
-class Graph<T> {
-  nodes = new Map<T, Set<T>>();
+class Graph {
+  nodes = new Map<string, Set<string>>();
 
-  addNode(node: T) {
+  addNode(node: string) {
     if (!this.nodes.has(node)) {
       this.nodes.set(node, new Set());
     }
   }
 
-  addEdge(a: T, b: T) {
+  addEdge(a: string, b: string) {
     this.addNode(a);
     this.addNode(b);
     this.nodes.get(a)!.add(b);
     this.nodes.get(b)!.add(a);
   }
 
-  removeNode(node: T) {
+  removeNode(node: string) {
     for (const cns of this.nodes.values()) {
       cns.delete(node);
     }
     this.nodes.delete(node);
   }
 
-  removeNodes(nodes: Iterable<T>) {
+  removeNodes(nodes: Iterable<string>) {
     for (const node of nodes) {
       this.removeNode(node);
     }
   }
 
-  outerRing(): Iterable<T> {
+  outerRing(): Iterable<string> {
     return this.nodes[Symbol.iterator]()
       .filter(([, cns]) => cns.size < 4)
       .map(([n]) => n);
   }
 
-  copy(withNodes?: Iterable<T>): Graph<T> {
+  copy(withNodes?: Iterable<string>): Graph {
     if (!withNodes) {
-      const result = new Graph<T>();
+      const result = new Graph();
       result.nodes = structuredClone(this.nodes);
       return result;
     }
 
     const nodeSubset =
-      withNodes instanceof Set ? (withNodes as Set<T>) : new Set(withNodes);
+      withNodes instanceof Set
+        ? (withNodes as Set<string>)
+        : new Set(withNodes);
 
-    const result = new Graph<T>();
+    const result = new Graph();
     for (const [n, cns] of this.nodes) {
       if (nodeSubset.has(n)) {
         for (const cn of cns) {
@@ -73,7 +75,7 @@ class Graph<T> {
   }
 }
 
-const graph = new Graph<string>();
+const graph = new Graph();
 for (const { id, connectedIds } of input) {
   for (const cid of connectedIds) {
     graph.addEdge(id, cid);
@@ -124,15 +126,15 @@ function next<T>(it: Iterator<T>): T {
 const [topCornerI, topCornerJ] = next(outerRingCoordsIt);
 
 const cornerIdx = 0;
-map[topCornerI][topCornerJ] = corners[cornerIdx];
-nodesInMap.add(corners[cornerIdx]);
+map[topCornerI]![topCornerJ] = corners[cornerIdx];
+nodesInMap.add(corners[cornerIdx]!);
 
-let prevNode = map[topCornerI][topCornerJ];
+let prevNode = map[topCornerI]![topCornerJ]!;
 for (const [i, j] of outerRingCoordsIt) {
   const currentNode = next(
     outerRingGraph.nodes.get(prevNode)![Symbol.iterator](),
   );
-  map[i][j] = currentNode;
+  map[i]![j] = currentNode;
   nodesInMap.add(currentNode);
   outerRingGraph.removeNode(prevNode);
   prevNode = currentNode;
@@ -141,13 +143,13 @@ for (const [i, j] of outerRingCoordsIt) {
 while (nodesInMap.size < graph.nodes.size) {
   for (let i = 1; i < size - 1; i += 1) {
     for (let j = 1; j < size - 1; j += 1) {
-      const locatorNodes = new Set([map[i - 1][j], map[i][j - 1]]);
+      const locatorNodes = new Set([map[i - 1]![j]!, map[i]![j - 1]!]);
       const [currentNode] = next(
         graph.nodes[Symbol.iterator]().filter(
           ([n, cns]) => !nodesInMap.has(n) && locatorNodes.isSubsetOf(cns),
         ),
       );
-      map[i][j] = currentNode;
+      map[i]![j] = currentNode;
       nodesInMap.add(currentNode);
     }
   }
@@ -161,13 +163,13 @@ let id1I: number,
   id2026J: number;
 for (let i = 0; i < size; i += 1) {
   for (let j = 0; j < size; j += 1) {
-    if (map[i][j] === "1") {
+    if (map[i]![j] === "1") {
       id1I = i;
       id1J = j;
-    } else if (map[i][j] === "2") {
+    } else if (map[i]![j] === "2") {
       id2I = i;
       id2J = j;
-    } else if (map[i][j] === "2026") {
+    } else if (map[i]![j] === "2026") {
       id2026I = i;
       id2026J = j;
     }

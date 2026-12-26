@@ -2,7 +2,7 @@ import { readInput } from "../util.ts";
 
 const inputText = readInput(import.meta.dirname);
 
-const { seed } = /Seed: (?<seed>.+)/.exec(inputText)!.groups!;
+const seed = /Seed: (?<seed>.+)/.exec(inputText)!.groups!["seed"]!;
 const start = Number(
   /Password start: (?<start>.+)/.exec(inputText)!.groups!["start"],
 );
@@ -32,7 +32,7 @@ function A128076(n: number) {
 
 function answer(n: number): string {
   if (n <= seed.length) {
-    return seed[n - 1];
+    return seed[n - 1]!;
   }
   return answer(A128076(n - seed.length));
 }

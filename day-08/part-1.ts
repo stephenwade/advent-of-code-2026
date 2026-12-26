@@ -2,7 +2,7 @@ import { readInput } from "../util.ts";
 
 const inputText = readInput(import.meta.dirname);
 
-const { seed } = /Seed: (?<seed>.+)/.exec(inputText)!.groups!;
+const seed = /Seed: (?<seed>.+)/.exec(inputText)!.groups!["seed"]!;
 const start = Number(
   /Password start: (?<start>.+)/.exec(inputText)!.groups!["start"],
 );
